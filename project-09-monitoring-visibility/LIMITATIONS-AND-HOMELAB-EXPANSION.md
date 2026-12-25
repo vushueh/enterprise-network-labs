@@ -89,17 +89,17 @@ When deployed, the snmpwalk commands that were prepared but not run:
 
 ```bash
 # SNMPv2c polling
-snmpwalk -v2c -c P09V2CRO2026 10.0.255.1 sysName.0    # HQ-RTR1
-snmpwalk -v2c -c P09V2CRO2026 10.1.99.13 sysName.0    # HQ-ASW1
+snmpwalk -v2c -c <SNMP-COMMUNITY> 10.0.255.1 sysName.0    # HQ-RTR1
+snmpwalk -v2c -c <SNMP-COMMUNITY> 10.1.99.13 sysName.0    # HQ-ASW1
 
 # SNMPv3 polling
 snmpwalk -v3 -l authPriv -u p09snmpv3 \
-  -a SHA -A P09AuthKey2026 \
-  -x AES -X P09PrivKey2026 \
+  -a SHA -A <SNMP-AUTH-SECRET> \
+  -x AES -X <SNMP-PRIVACY-SECRET> \
   10.0.255.1 sysName.0
 
 # Verify ifindex stability after reload
-snmpwalk -v2c -c P09V2CRO2026 10.0.255.1 ifTable
+snmpwalk -v2c -c <SNMP-COMMUNITY> 10.0.255.1 ifTable
 ```
 
 ---

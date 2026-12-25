@@ -20,7 +20,7 @@ Verified:
 
 - `ACL-SNMP-MANAGERS` exists.
 - ACL permits `10.1.99.51`.
-- SNMPv2c read-only community `P09V2CRO2026` is bound to `ACL-SNMP-MANAGERS`.
+- SNMPv2c read-only community `<SNMP-COMMUNITY>` is bound to `ACL-SNMP-MANAGERS`.
 - Trap source is `Loopback0`.
 - SNMP trap host `10.1.99.51` exists for SNMPv2c.
 - SNMP trap host `10.1.99.51` exists for SNMPv3 user `p09snmpv3`.
@@ -35,7 +35,7 @@ Verified:
 
 - `ACL-SNMP-MANAGERS` exists.
 - ACL permits `10.1.99.51`.
-- SNMPv2c read-only community `P09V2CRO2026` is bound to `ACL-SNMP-MANAGERS`.
+- SNMPv2c read-only community `<SNMP-COMMUNITY>` is bound to `ACL-SNMP-MANAGERS`.
 - Trap source is `Loopback0`.
 - SNMP trap host `10.1.99.51` exists for SNMPv2c.
 - SNMP trap host `10.1.99.51` exists for SNMPv3 user `p09snmpv3`.
@@ -50,7 +50,7 @@ Verified:
 
 - `ACL-SNMP-MANAGERS` exists.
 - ACL permits `10.1.99.51`.
-- SNMPv2c read-only community `P09V2CRO2026` is bound to `ACL-SNMP-MANAGERS`.
+- SNMPv2c read-only community `<SNMP-COMMUNITY>` is bound to `ACL-SNMP-MANAGERS`.
 - Trap source is `Loopback0`.
 - SNMP trap host `10.1.99.51` exists for SNMPv2c.
 - SNMP trap host `10.1.99.51` exists for SNMPv3 user `p09snmpv3`.

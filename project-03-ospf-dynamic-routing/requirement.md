@@ -12,7 +12,7 @@
 - Routing protocol: OSPF (OSPFv2 for IPv4, OSPFv3 for IPv6)
 - OSPF design: Multi-area — Area 0 (WAN backbone), Area 1 (HQ campus), Area 2 (Branch campus)
 - ABR summarization: HQ-RTR1 summarizes 10.1.0.0/16 into Area 0; BR-RTR1 summarizes 10.2.0.0/16
-- Authentication: MD5 on all WAN-facing OSPF interfaces (key: OSPF-WAN-KEY, key-id: 1)
+- Authentication: MD5 on all WAN-facing OSPF interfaces (key: `<OSPF-AUTH-KEY>`, key-id: 1)
 - Path selection: WAN-RTR1 path preferred (cost 20) over direct HQ↔BR link (cost 100)
 - BFD: interval 300ms, min_rx 300ms, multiplier 3 — bound to OSPF on all WAN interfaces
 - IP SLA: ICMP probes to directly connected /30 neighbor IPs (not loopbacks)

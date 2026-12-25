@@ -182,12 +182,12 @@ Enable SNMP polling and trap forwarding on all 10 in-scope devices. Add SNMPv3 a
 
 | Item | Value |
 |------|-------|
-| SNMPv2c community | `P09V2CRO2026` (read-only) |
+| SNMPv2c community | `<SNMP-COMMUNITY>` (read-only) |
 | SNMPv2c restriction | `ACL-SNMP-MANAGERS` — permit 10.1.99.51 only |
 | SNMPv3 group | `P09-SNMPV3-GROUP` |
 | SNMPv3 user | `p09snmpv3` |
-| SNMPv3 auth | SHA, key `P09AuthKey2026` |
-| SNMPv3 privacy | AES-128, key `P09PrivKey2026` |
+| SNMPv3 auth | SHA, key `<SNMP-AUTH-SECRET>` |
+| SNMPv3 privacy | AES-128, key `<SNMP-PRIVACY-SECRET>` |
 | Trap destination | 10.1.99.51 UDP/162 |
 | Trap source | Loopback0 (routers), Vlan999 (switches), inside (HQ-FW1) |
 
@@ -211,7 +211,7 @@ snmp-server ifindex persist
 snmp-server community <SNMP-COMMUNITY> RO ACL-SNMP-MANAGERS
 
 snmp-server trap-source Loopback0
-snmp-server host 10.1.99.51 version 2c P09V2CRO2026
+snmp-server host 10.1.99.51 version 2c <SNMP-COMMUNITY>
 snmp-server enable traps snmp authentication linkdown linkup coldstart warmstart
 
 snmp-server group P09-SNMPV3-GROUP v3 priv access ACL-SNMP-MANAGERS
@@ -240,7 +240,7 @@ snmp-server ifindex persist
 snmp-server community <SNMP-COMMUNITY> RO ACL-SNMP-MANAGERS
 
 snmp-server trap-source Vlan999
-snmp-server host 10.1.99.51 version 2c P09V2CRO2026
+snmp-server host 10.1.99.51 version 2c <SNMP-COMMUNITY>
 snmp-server enable traps snmp authentication linkdown linkup coldstart warmstart
 
 end
@@ -265,7 +265,7 @@ snmp-server ifindex persist
 snmp-server community <SNMP-COMMUNITY> RO ACL-SNMP-MANAGERS
 
 snmp-server trap-source Vlan999
-snmp-server host 10.1.99.51 version 2c P09V2CRO2026
+snmp-server host 10.1.99.51 version 2c <SNMP-COMMUNITY>
 snmp-server enable traps snmp authentication linkdown linkup coldstart warmstart
 
 end
@@ -280,7 +280,7 @@ configure terminal
 
 snmp-server contact Leonel - Enterprise Network Labs
 snmp-server location P09-CML-LAB-FIREWALL
-snmp-server host inside 10.1.99.51 community P09V2CRO2026 version 2c
+snmp-server host inside 10.1.99.51 community <SNMP-COMMUNITY> version 2c
 snmp-server enable traps snmp authentication linkup linkdown coldstart warmstart
 
 end
@@ -301,8 +301,8 @@ show running-config snmp-server
 show snmp-server statistics
 
 ! Collector-side (if snmpwalk available — not available in this CML topology):
-snmpwalk -v2c -c P09V2CRO2026 10.0.255.1 sysName.0
-snmpwalk -v3 -l authPriv -u p09snmpv3 -a SHA -A P09AuthKey2026 -x AES -X P09PrivKey2026 10.0.255.1 sysName.0
+snmpwalk -v2c -c <SNMP-COMMUNITY> 10.0.255.1 sysName.0
+snmpwalk -v3 -l authPriv -u p09snmpv3 -a SHA -A <SNMP-AUTH-SECRET> -x AES -X <SNMP-PRIVACY-SECRET> 10.0.255.1 sysName.0
 ```
 
 ### Verification Results
@@ -1102,7 +1102,7 @@ See `LIMITATIONS-AND-HOMELAB-EXPANSION.md` for full detail and homelab resolutio
 | Technology | What Was Built |
 |------------|---------------|
 | Syslog-ng | Centralized collector at 10.1.99.51, all 10 devices forwarding |
-| SNMPv2c | ACL-protected community `P09V2CRO2026`, all 10 devices |
+| SNMPv2c | ACL-protected community `<SNMP-COMMUNITY>`, all 10 devices |
 | SNMPv3 authPriv | SHA + AES128, user `p09snmpv3`, core routers only |
 | Classic NetFlow v9 | 8-interface export from HQ-RTR1, zero-error export verified |
 | NTP MD5 auth | HQ-RTR1 stratum 3 master, all other devices stratum 4 |

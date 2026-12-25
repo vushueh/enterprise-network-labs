@@ -26,11 +26,11 @@ Build SNMP monitoring on top of the Phase 1 syslog foundation.
 
 ```text
 SNMP manager/trap target: 10.1.99.51
-SNMPv2c RO community: P09V2CRO2026
+SNMPv2c RO community: <SNMP-COMMUNITY>
 SNMPv3 group: P09-SNMPV3-GROUP
 SNMPv3 user: p09snmpv3
-SNMPv3 auth: SHA, key P09AuthKey2026
-SNMPv3 privacy: AES-128, key P09PrivKey2026
+SNMPv3 auth: SHA, key <SNMP-AUTH-SECRET>
+SNMPv3 privacy: AES-128, key <SNMP-PRIVACY-SECRET>
 ```
 
 ## Pre-Work Checks
@@ -95,7 +95,7 @@ snmp-server community <SNMP-COMMUNITY> RO ACL-SNMP-MANAGERS
 ! WHY: Trap source Loopback0 gives the collector a stable source identity even if
 ! a physical interface changes. This matches Phase 1 syslog source design.
 snmp-server trap-source Loopback0
-snmp-server host 10.1.99.51 version 2c P09V2CRO2026
+snmp-server host 10.1.99.51 version 2c <SNMP-COMMUNITY>
 
 ! --- SNMP trap categories ---
 ! WHY: Link up/down proves interface events; coldstart/warmstart prove reload
@@ -158,7 +158,7 @@ snmp-server community <SNMP-COMMUNITY> RO ACL-SNMP-MANAGERS
 ! --- SNMP trap source and receiver ---
 ! WHY: Vlan999 is the stable management SVI for switch monitoring.
 snmp-server trap-source Vlan999
-snmp-server host 10.1.99.51 version 2c P09V2CRO2026
+snmp-server host 10.1.99.51 version 2c <SNMP-COMMUNITY>
 
 ! --- SNMP trap categories ---
 ! WHY: Link traps are central to Phase 7 correlation; auth traps show bad community
@@ -213,7 +213,7 @@ snmp-server community <SNMP-COMMUNITY> RO ACL-SNMP-MANAGERS
 ! --- SNMP trap source and receiver ---
 ! WHY: Vlan999 is the management SVI and keeps trap source identity stable.
 snmp-server trap-source Vlan999
-snmp-server host 10.1.99.51 version 2c P09V2CRO2026
+snmp-server host 10.1.99.51 version 2c <SNMP-COMMUNITY>
 
 ! --- SNMP trap categories ---
 ! WHY: Access-layer link up/down traps are the easiest proof for Phase 2 and become
@@ -254,7 +254,7 @@ snmp-server location P09-CML-LAB-FIREWALL
 ! --- SNMPv2c trap receiver ---
 ! WHY: The collector is reachable through the ASA inside interface. Community-based
 ! SNMPv2c is configured for baseline compatibility.
-snmp-server host inside 10.1.99.51 community P09V2CRO2026 version 2c
+snmp-server host inside 10.1.99.51 community <SNMP-COMMUNITY> version 2c
 
 ! --- SNMP trap categories ---
 ! WHY: Authentication and link traps let the firewall participate in monitoring
@@ -278,9 +278,9 @@ PENDING-CLAUDE-REVIEW - do not apply to CML until Claude approves.
 If SNMP tools exist on HQ-SYSLOG, test polling after Claude approval and device config:
 
 ```text
-snmpwalk -v2c -c P09V2CRO2026 10.0.255.1 sysName.0
-snmpwalk -v2c -c P09V2CRO2026 10.1.99.13 sysName.0
-snmpwalk -v3 -l authPriv -u p09snmpv3 -a SHA -A P09AuthKey2026 -x AES -X P09PrivKey2026 10.0.255.1 sysName.0
+snmpwalk -v2c -c <SNMP-COMMUNITY> 10.0.255.1 sysName.0
+snmpwalk -v2c -c <SNMP-COMMUNITY> 10.1.99.13 sysName.0
+snmpwalk -v3 -l authPriv -u p09snmpv3 -a SHA -A <SNMP-AUTH-SECRET> -x AES -X <SNMP-PRIVACY-SECRET> 10.0.255.1 sysName.0
 ```
 
 Expected:
