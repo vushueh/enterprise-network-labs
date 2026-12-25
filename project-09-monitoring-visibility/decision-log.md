@@ -20,7 +20,7 @@
 
 ## DL-02 — SNMPv3 authPriv on core routers only, SNMPv2c everywhere
 
-**Decision:** Deploy SNMPv3 user `p09snmpv3` (SHA auth + AES128 privacy) on HQ-RTR1, BR-RTR1, WAN-RTR1. Use SNMPv2c community `P09V2CRO2026` with ACL-SNMP-MANAGERS on all 10 devices.
+**Decision:** Deploy SNMPv3 user `p09snmpv3` (SHA auth + AES128 privacy) on HQ-RTR1, BR-RTR1, WAN-RTR1. Use SNMPv2c community `<SNMP-COMMUNITY>` with ACL-SNMP-MANAGERS on all 10 devices.
 
 **Why:** Core routers are the highest-value SNMP targets and carry routing state, crypto session state, and WAN interface status. SNMPv3 authPriv provides authentication and encryption for polling and traps on these critical devices. Access switches and distribution switches have lower risk profiles and SNMPv2c with a tight ACL provides adequate protection without the operational overhead of per-device SNMPv3 user provisioning on every switch.
 

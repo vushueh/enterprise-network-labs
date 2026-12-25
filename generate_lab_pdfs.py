@@ -770,7 +770,7 @@ def build_project_01():
     ))
     story.append(code_block(
         "ip domain-name lab.local\n"
-        "username admin privilege 15 secret CMLlab2025!\n"
+        "username admin privilege 15 secret [LOCAL-USER-PASSWORD]\n"
         "ip ssh version 2\n"
         "ip ssh time-out 60\n"
         "ip ssh authentication-retries 3\n\n"
@@ -788,7 +788,7 @@ def build_project_01():
         "============================================\n"
         "^\n\n"
         "service password-encryption\n"
-        "enable secret CMLenableP@ss!\n\n"
+        "enable secret [ENABLE-SECRET]\n\n"
         "end\nwrite memory"
     ))
     story.append(why_box(
@@ -1641,7 +1641,7 @@ def build_project_03():
     for item in [
         "OSPFv2 — multi-area (Areas 0, 1, 2) with loopback router IDs",
         "OSPFv3 — IPv6 dynamic routing replacing static routes from Project 02",
-        "OSPF MD5 authentication on WAN interfaces (key-id 1, key: OSPF-WAN-KEY)",
+        "OSPF MD5 authentication on WAN interfaces (key-id 1, key: [OSPF-AUTH-KEY])",
         "OSPF cost manipulation — explicit ip ospf cost per interface",
         "OSPF passive-interface default with selective no passive on WAN links",
         "BFD — Bidirectional Forwarding Detection (300ms interval / multiplier 3)",
@@ -1918,17 +1918,17 @@ def build_project_03():
         "Authenticate all OSPF routing updates on WAN interfaces. Without authentication, "
         "any device on a WAN link can inject false routes. MD5 means packets without the "
         "correct key are silently dropped. Both sides of every WAN link must use the same "
-        "key ID (1) and password (OSPF-WAN-KEY)."
+        "key ID (1) and password ([OSPF-AUTH-KEY])."
     ))
     story.append(sp(4))
     story.append(p("<b>Apply on all WAN interfaces on all 3 routers:</b>", "step"))
     story.append(code_block(
         "! HQ-RTR1 — Ethernet0/1 and Ethernet0/2\n"
         "interface Ethernet0/1\n"
-        " ip ospf message-digest-key 1 md5 OSPF-WAN-KEY\n"
+        " ip ospf message-digest-key 1 md5 [OSPF-AUTH-KEY]\n"
         " ip ospf authentication message-digest\n"
         "interface Ethernet0/2\n"
-        " ip ospf message-digest-key 1 md5 OSPF-WAN-KEY\n"
+        " ip ospf message-digest-key 1 md5 [OSPF-AUTH-KEY]\n"
         " ip ospf authentication message-digest\n"
         "!\n"
         "! Repeat identical config on BR-RTR1 E0/1 and E0/2\n"

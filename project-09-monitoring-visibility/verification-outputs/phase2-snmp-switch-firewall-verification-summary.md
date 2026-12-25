@@ -22,7 +22,7 @@ Verified:
 
 - `ACL-SNMP-MANAGERS` exists.
 - ACL permits `10.1.99.51`.
-- SNMPv2c read-only community `P09V2CRO2026` is bound to `ACL-SNMP-MANAGERS`.
+- SNMPv2c read-only community `<SNMP-COMMUNITY>` is bound to `ACL-SNMP-MANAGERS`.
 - Trap source is `Vlan999`.
 - SNMP trap host `10.1.99.51` exists for SNMPv2c.
 - SNMP traps enabled for authentication, linkdown, linkup, coldstart, and warmstart.
@@ -34,7 +34,7 @@ Verified:
 
 - `ACL-SNMP-MANAGERS` exists.
 - ACL permits `10.1.99.51`.
-- SNMPv2c read-only community `P09V2CRO2026` is bound to `ACL-SNMP-MANAGERS`.
+- SNMPv2c read-only community `<SNMP-COMMUNITY>` is bound to `ACL-SNMP-MANAGERS`.
 - Trap source is `Vlan999`.
 - SNMP trap host `10.1.99.51` exists for SNMPv2c.
 - SNMP traps enabled for authentication, linkdown, linkup, coldstart, and warmstart.
@@ -46,7 +46,7 @@ Verified:
 
 - `ACL-SNMP-MANAGERS` exists.
 - ACL permits `10.1.99.51`.
-- SNMPv2c read-only community `P09V2CRO2026` is bound to `ACL-SNMP-MANAGERS`.
+- SNMPv2c read-only community `<SNMP-COMMUNITY>` is bound to `ACL-SNMP-MANAGERS`.
 - Trap source is `Vlan999`.
 - SNMP trap host `10.1.99.51` exists for SNMPv2c.
 - SNMP traps enabled for authentication, linkdown, linkup, coldstart, and warmstart.
@@ -60,7 +60,7 @@ Verified:
 
 - `ACL-SNMP-MANAGERS` exists.
 - ACL permits `10.1.99.51`.
-- SNMPv2c read-only community `P09V2CRO2026` is bound to `ACL-SNMP-MANAGERS`.
+- SNMPv2c read-only community `<SNMP-COMMUNITY>` is bound to `ACL-SNMP-MANAGERS`.
 - Trap source is `Vlan999`.
 - SNMP trap host `10.1.99.51` exists for SNMPv2c.
 - SNMP traps enabled for authentication, linkdown, linkup, coldstart, and warmstart.
@@ -72,7 +72,7 @@ Verified:
 
 - `ACL-SNMP-MANAGERS` exists.
 - ACL permits `10.1.99.51`.
-- SNMPv2c read-only community `P09V2CRO2026` is bound to `ACL-SNMP-MANAGERS`.
+- SNMPv2c read-only community `<SNMP-COMMUNITY>` is bound to `ACL-SNMP-MANAGERS`.
 - Trap source is `Vlan999`.
 - SNMP trap host `10.1.99.51` exists for SNMPv2c.
 - SNMP traps enabled for authentication, linkdown, linkup, coldstart, and warmstart.
@@ -84,7 +84,7 @@ Verified:
 
 - `ACL-SNMP-MANAGERS` exists.
 - ACL permits `10.1.99.51`.
-- SNMPv2c read-only community `P09V2CRO2026` is bound to `ACL-SNMP-MANAGERS`.
+- SNMPv2c read-only community `<SNMP-COMMUNITY>` is bound to `ACL-SNMP-MANAGERS`.
 - Trap source is `Vlan999`.
 - SNMP trap host `10.1.99.51` exists for SNMPv2c.
 - SNMP traps enabled for authentication, linkdown, linkup, coldstart, and warmstart.

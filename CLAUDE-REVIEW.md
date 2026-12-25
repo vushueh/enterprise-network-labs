@@ -97,7 +97,7 @@ caveat in decision-log.md when pushing the project.
 | `tunnel source Ethernet0/1` on BR-RTR1 | P03: E0/1 = `10.0.0.2/30` (WAN link to HQ-RTR1) | ✅ |
 | `tunnel destination 10.0.0.1` on BR-RTR1 | P05: HQ-RTR1 E0/1 = `10.0.0.1` | ✅ |
 | `10.0.100.0/30` tunnel subnet | No conflicts with 10.1.x, 10.2.x, 10.0.0.x address space | ✅ |
-| `ip ospf message-digest-key 1 md5 OSPF-WAN-KEY` | P03/P05: same key used on E0/1 and E0/2 both routers | ✅ |
+| `ip ospf message-digest-key 1 md5 <OSPF-AUTH-KEY>` | P03/P05: same key used on E0/1 and E0/2 both routers | ✅ |
 | `ip ospf cost 5` on Tunnel0 | E0/1=cost 100 (fallback), E0/2=cost 10 (via WAN-RTR1). Cost 5 wins. | ✅ |
 | `ip mtu 1400` / `ip tcp adjust-mss 1360` | GRE overhead = 24 bytes. 1400 MTU is correct conservative value. | ✅ |
 | No `ip nat inside` on Tunnel0 | P07 Phase 2: all NAT fully removed from HQ-RTR1 | ✅ |

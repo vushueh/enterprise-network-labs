@@ -414,7 +414,7 @@ show crypto ipsec profile P08-IPSEC-PROFILE
 
 ### What was verified
 
-- SNMPv2c RO community `P09V2CRO2026` + `ACL-SNMP-MANAGERS` (permit 10.1.99.51) on all 10 in-scope devices.
+- SNMPv2c RO community `<SNMP-COMMUNITY>` + `ACL-SNMP-MANAGERS` (permit 10.1.99.51) on all 10 in-scope devices.
 - SNMPv3 authPriv (SHA + AES128) on HQ-RTR1, BR-RTR1, WAN-RTR1 — confirmed via `show snmp user` on all three.
 - IOL supports AES128 privacy — no DES fallback observed (contrast with P08 PFS limitation).
 - Trap source `Loopback0` on routers, `Vlan999` on switches — matches Phase 1 syslog source design.
